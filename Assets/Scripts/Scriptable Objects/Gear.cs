@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public enum EquipmentType
 {
@@ -17,12 +18,10 @@ public class Gear : ScriptableObject
     public EquipmentType type;
     public EquipmentSet set;
 
+    
     [Header("Stats")]
-    public int physicalAttack;
-    public int magicAttack;
-    public int armor;
-    public int resistance;
-    public int health;
+    public List<StatModifier> modifiers = new();
+    
 
     [Header("Price")]
     public int price;

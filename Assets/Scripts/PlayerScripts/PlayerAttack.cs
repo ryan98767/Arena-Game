@@ -85,12 +85,12 @@ public class PlayerAttack : MonoBehaviour
 
     public void DealDamage() 
     {
-        Collider2D[] enemiesToDamage = Physics2D.OverlapCircleAll(attackPos.position, attackRange, enemies);
-        for (int i = 0; i < enemiesToDamage.Length; i++)
-        {
-            enemiesToDamage[i].GetComponent<Enemy>().TakeDamage(1);
-            Debug.Log("Damaging enemy: " + enemiesToDamage[i].name + ", " + enemiesToDamage[i].GetComponent<Enemy>().CurrentHP + " remaining.");
-        }
+        //Collider2D[] enemiesToDamage = Physics2D.OverlapCircleAll(attackPos.position, attackRange, enemies);
+        // for (int i = 0; i < enemiesToDamage.Length; i++)
+        // {
+        //     enemiesToDamage[i].GetComponent<Enemy>().TakeDamage(1);
+        //     Debug.Log("Damaging enemy: " + enemiesToDamage[i].name + ", " + enemiesToDamage[i].GetComponent<Enemy>().CurrentHP + " remaining.");
+        // }
     }
 
     void OnDrawGizmosSelected()

@@ -4,7 +4,7 @@ using PlayerMovementNameSpace;
 
 namespace PlayerState
 {   
-    public enum States
+    public enum OldStates
     {
         Normal,
         Blocking,
@@ -16,11 +16,11 @@ namespace PlayerState
         [SerializeField] private PlayerMovement playerMove;
         [SerializeField] private PlayerAttack playerAttack;
 
-        private States currentState = States.Normal;
+        private OldStates currentState = OldStates.Normal;
 
-        public States CurrentState => currentState;
+        public OldStates CurrentState => currentState;
 
-        public void SetState(States newState)
+        public void SetState(OldStates newState)
         {
             currentState = newState;
 
@@ -28,15 +28,15 @@ namespace PlayerState
 
             switch (newState)
             {
-                case States.Normal:
+                case OldStates.Normal:
                     playerMove.enabled = true;
                     playerAttack.enabled = true;
                     break;
-                case States.Blocking:
+                case OldStates.Blocking:
                     playerMove.enabled = false;
                     playerAttack.enabled = true;
                     break;
-                case States.InDialogue:
+                case OldStates.InDialogue:
                     playerMove.enabled = false;
                     playerAttack.enabled = false;
                     break;

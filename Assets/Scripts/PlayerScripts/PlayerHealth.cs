@@ -43,15 +43,15 @@ public class PlayerHealth : MonoBehaviour
             Debug.Log("starting block");
             anim.SetTrigger("Block");
             anim.SetBool("IdleBlock", true);
-            if (stateManager.CurrentState != States.InDialogue)
-                stateManager.SetState(States.Blocking);
+            if (stateManager.CurrentState != OldStates.InDialogue)
+                stateManager.SetState(OldStates.Blocking);
 
         }
         else if (!isBlocking && wasBlocking)
         { 
             anim.SetBool("IdleBlock", false);
-            if (stateManager.CurrentState == States.Blocking)
-                stateManager.SetState(States.Normal);
+            if (stateManager.CurrentState == OldStates.Blocking)
+                stateManager.SetState(OldStates.Normal);
         }
         wasBlocking = isBlocking;
     }

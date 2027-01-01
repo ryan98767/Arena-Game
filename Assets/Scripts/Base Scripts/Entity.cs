@@ -17,6 +17,7 @@ public partial class Entity : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private Rigidbody2D rb;
+    public Rigidbody2D _rb => rb;
     [SerializeField] private Animator anim;
     [SerializeField] private SpriteRenderer sr;
     const string HURTBOX = "Hurtbox";
@@ -28,6 +29,12 @@ public partial class Entity : MonoBehaviour
     [SerializeField] private CharacterStats data;
     [SerializeField] private Gear[] gear;
     private readonly Dictionary<StatTypes, float> stats = new();
+
+    #region //State Machine
+    private readonly Dictionary<States, EntityBaseState> states = new();
+    private EntityBaseState currentState;
+    private EntityBaseState previousState;
+    #endregion
     
     #region //stat access
     public int MaxHP => Mathf.RoundToInt(stats[StatTypes.MaxHP]);
@@ -80,7 +87,14 @@ public partial class Entity : MonoBehaviour
         CurrentBonusResource = MaxBonusResource;
     }
 
-    void Awake() => InitializeStats();
+    void Awake()
+    {
+        InitializeStats();
+        states[States.Idle] = new IdleState(this);
+        states[States.Run] = new RunState(this);
+
+        ChangeState(States.Idle);
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -92,6 +106,11 @@ public partial class Entity : MonoBehaviour
     void Update()
     {
         RegenStamina();
+    }
+
+    void FixedUpdate()
+    {
+        currentState.UpdateState();
     }
 
 
@@ -118,17 +137,27 @@ public partial class Entity : MonoBehaviour
     {
         rb.linearVelocity = direction * MoveSpeed * Time.deltaTime;
     }
+    
+    public void ChangeState(States state)
+    {
+        previousState = currentState;
+        currentState?.ExitState();
+        currentState = states[state];
+        currentState?.EnterState();
+    }
     #endregion 
 
     #region // Private Functions
     void RegenStamina()
     {
-        if (IsDead || CurrentStamina >= data.maxStamina) return;
+        if (IsDead || CurrentStamina >= MaxStamina) return;
 
         CurrentStamina = Mathf.Min(MaxStamina, CurrentStamina + StaminaRegen * Time.deltaTime);
         if (CurrentStamina >= MaxStamina) IsExhausted = false;
         OnStaminaChanged?.Invoke(CurrentStamina, MaxStamina);
     }
+
+    
     #endregion
     
 }

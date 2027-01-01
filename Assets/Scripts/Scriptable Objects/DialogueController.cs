@@ -71,7 +71,7 @@ public class DialogueController : MonoBehaviour
             gameObject.SetActive(true);
         }
 
-        stateManager.SetState(States.InDialogue);
+        stateManager.SetState(OldStates.InDialogue);
 
         foreach (DialogueLine line in dialogue.lines)
         {
@@ -82,7 +82,7 @@ public class DialogueController : MonoBehaviour
     protected void EndConversation()
     {
         convoEnded = true;
-        stateManager.SetState(States.Normal);
+        stateManager.SetState(OldStates.Normal);
 
         if (gameObject.activeSelf)
         {
